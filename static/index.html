@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Intelligence Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bp-bg: #0E2438;
+    --bp-bg-deep: #0A1B2B;
+    --bp-surface: #163752;
+    --bp-line: #2F5776;
+    --bp-line-soft: #1E4361;
+    --bp-ink: #EAF2F8;
+    --bp-ink-soft: #93B3CB;
+    --bp-amber: #E8A33D;
+    --bp-amber-soft: #E8A33D33;
+    --bp-coral: #E8735A;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(var(--bp-line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-line-soft) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--bp-ink);
+    font-family: var(--font-display);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  header {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bp-amber);
+    margin: 0 0 10px 0;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    color: var(--bp-ink-soft);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .card {
+    background: var(--bp-surface);
+    border: 1px solid var(--bp-line);
+    border-radius: 10px;
+    padding: 28px;
+  }
+
+  .dropzone {
+    border: 1.5px dashed var(--bp-line);
+    border-radius: 8px;
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--bp-amber);
+    background-color: var(--bp-amber-soft);
+  }
+
+  .dropzone-icon {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--bp-amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .dropzone-text {
+    font-size: 16px;
+    color: var(--bp-ink);
+    margin-bottom: 6px;
+  }
+
+  .dropzone-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-ink-soft);
+  }
+
+  input[type="file"] { display: none; }
+
+  .filename-chip {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--bp-bg-deep);
+    border: 1px solid var(--bp-line);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 16px;
+    color: var(--bp-ink);
+  }
+
+  button.primary {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--bp-amber);
+    color: var(--bp-bg-deep);
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  button.primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  button.primary:not(:disabled):hover { opacity: 0.9; }
+
+  .pipeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pipeline li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+  }
+
+  .pipeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 38px;
+    width: 1px;
+    height: 22px;
+    border-left: 1.5px dashed var(--bp-line);
+  }
+
+  .node {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1.5px solid var(--bp-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-ink-soft);
+    background: var(--bp-bg-deep);
+    transition: all 0.2s ease;
+  }
+
+  .pipeline li.done .node {
+    background: var(--bp-amber);
+    border-color: var(--bp-amber);
+    color: var(--bp-bg-deep);
+  }
+
+  .pipeline li.active .node {
+    border-color: var(--bp-amber);
+    color: var(--bp-amber);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .pipeline li.error .node {
+    border-color: var(--bp-coral);
+    color: var(--bp-coral);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--bp-amber-soft); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+
+  .stage-name {
+    font-size: 14px;
+    color: var(--bp-ink-soft);
+  }
+
+  .pipeline li.done .stage-name { color: var(--bp-ink); }
+  .pipeline li.active .stage-name { color: var(--bp-ink); font-weight: 500; }
+
+  .filename-header {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-ink-soft);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--bp-line);
+  }
+
+  .filename-header span { color: var(--bp-amber); }
+
+  .downloads {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--bp-bg-deep);
+    border: 1px solid var(--bp-line);
+    border-radius: 6px;
+    color: var(--bp-ink);
+    text-decoration: none;
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+  }
+
+  .download-btn:hover { border-color: var(--bp-amber); }
+
+  .download-btn .label { font-weight: 500; }
+  .download-btn .ext {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--bp-amber);
+    letter-spacing: 0.06em;
+  }
+
+  .reset-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-ink-soft);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .error-box {
+    border: 1px solid var(--bp-coral);
+    background: #E8735A1A;
+    border-radius: 6px;
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--bp-ink);
+    line-height: 1.5;
+    margin-top: 16px;
+    word-break: break-word;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <header>
+    <p class="eyebrow">Document Intelligence Engine</p>
+    <h1>Turn a PDF into a report<br>that explains itself</h1>
+    <p class="subtitle">Upload any PDF. It gets extracted, understood, and rebuilt as a document with text, diagrams, flowcharts, and tables, whichever explains each part best.</p>
+  </header>
+
+  <div class="card">
+
+    <div id="view-upload">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">Step 1 / 1</div>
+        <div class="dropzone-text">Drop a PDF here, or click to browse</div>
+        <div class="dropzone-sub">50 MB max</div>
+      </div>
+      <input type="file" id="fileInput" accept="application/pdf">
+      <div class="filename-chip" id="filenameChip">
+        <span id="filenameText"></span>
+        <span id="filenameClear" style="cursor:pointer; color: var(--bp-coral);">Remove</span>
+      </div>
+      <button class="primary" id="uploadBtn" disabled>Generate report</button>
+    </div>
+
+    <div id="view-progress" class="hidden">
+      <div class="filename-header">Processing <span id="progressFilename"></span></div>
+      <ul class="pipeline" id="pipelineList"></ul>
+
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <div id="downloadsBox" class="downloads hidden">
+        <a class="download-btn" id="dlDocx" href="#">
+          <span class="label">Word document</span>
+          <span class="ext">.DOCX</span>
+        </a>
+        <a class="download-btn" id="dlPdf" href="#">
+          <span class="label">PDF document</span>
+          <span class="ext">.PDF</span>
+        </a>
+        <a class="download-btn" id="dlHtml" href="#">
+          <span class="label">Interactive knowledge graph</span>
+          <span class="ext">.HTML</span>
+        </a>
+      </div>
+
+      <div class="reset-link" id="resetLink">Process another document</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const STAGES = [
+  "Extracting PDF",
+  "Normalizing text",
+  "Chunking document",
+  "Generating embeddings",
+  "Classifying document",
+  "Extracting entities",
+  "Extracting concepts",
+  "Extracting relationships",
+  "Building knowledge graph",
+  "Generating deliverable",
+];
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const uploadBtn = document.getElementById('uploadBtn');
+const filenameChip = document.getElementById('filenameChip');
+const filenameText = document.getElementById('filenameText');
+const filenameClear = document.getElementById('filenameClear');
+
+const viewUpload = document.getElementById('view-upload');
+const viewProgress = document.getElementById('view-progress');
+const progressFilename = document.getElementById('progressFilename');
+const pipelineList = document.getElementById('pipelineList');
+const errorBox = document.getElementById('errorBox');
+const downloadsBox = document.getElementById('downloadsBox');
+const resetLink = document.getElementById('resetLink');
+
+let selectedFile = null;
+let pollTimer = null;
+
+function renderPipeline(stageIndex, status) {
+  pipelineList.innerHTML = '';
+  STAGES.forEach((name, i) => {
+    const n = i + 1;
+    const li = document.createElement('li');
+    if (status === 'error' && n === stageIndex) {
+      li.className = 'error';
+    } else if (n < stageIndex || (status === 'done')) {
+      li.className = 'done';
+    } else if (n === stageIndex && status === 'processing') {
+      li.className = 'active';
+    }
+    li.innerHTML = `<span class="node">${n}</span><span class="stage-name">${name}</span>`;
+    pipelineList.appendChild(li);
+  });
+}
+
+function pickFile(file) {
+  if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    alert('Please choose a PDF file.');
+    return;
+  }
+  selectedFile = file;
+  filenameText.textContent = file.name;
+  filenameChip.style.display = 'flex';
+  uploadBtn.disabled = false;
+}
+
+dropzone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => pickFile(e.target.files[0]));
+
+['dragover', 'dragenter'].forEach(evt =>
+  dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); })
+);
+['dragleave', 'drop'].forEach(evt =>
+  dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+);
+dropzone.addEventListener('drop', (e) => {
+  const file = e.dataTransfer.files[0];
+  pickFile(file);
+});
+
+filenameClear.addEventListener('click', (e) => {
+  e.stopPropagation();
+  selectedFile = null;
+  fileInput.value = '';
+  filenameChip.style.display = 'none';
+  uploadBtn.disabled = true;
+});
+
+uploadBtn.addEventListener('click', async () => {
+  if (!selectedFile) return;
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = 'Uploading...';
+
+  try {
+    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.detail || 'Upload failed.');
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = 'Generate report';
+      return;
+    }
+
+    showProgressView(selectedFile.name);
+    pollStatus(data.job_id);
+
+  } catch (err) {
+    alert('Could not reach the server: ' + err.message);
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = 'Generate report';
+  }
+});
+
+function showProgressView(filename) {
+  viewUpload.classList.add('hidden');
+  viewProgress.classList.remove('hidden');
+  progressFilename.textContent = filename;
+  errorBox.classList.add('hidden');
+  downloadsBox.classList.add('hidden');
+  resetLink.classList.add('hidden');
+  renderPipeline(1, 'processing');
+}
+
+function pollStatus(jobId) {
+  pollTimer = setInterval(async () => {
+    try {
+      const res = await fetch(`/api/status/${jobId}`);
+      const job = await res.json();
+
+      if (job.status === 'processing' || job.status === 'queued') {
+        renderPipeline(job.stage_index || 1, 'processing');
+      } else if (job.status === 'done') {
+        clearInterval(pollTimer);
+        renderPipeline(STAGES.length, 'done');
+        document.getElementById('dlDocx').href = `/api/download/${jobId}/docx`;
+        document.getElementById('dlPdf').href = `/api/download/${jobId}/pdf`;
+        document.getElementById('dlHtml').href = `/api/download/${jobId}/html`;
+        downloadsBox.classList.remove('hidden');
+        resetLink.classList.remove('hidden');
+      } else if (job.status === 'error') {
+        clearInterval(pollTimer);
+        renderPipeline(job.stage_index || 1, 'error');
+        errorBox.textContent = job.error || 'Something went wrong while processing this document.';
+        errorBox.classList.remove('hidden');
+        resetLink.classList.remove('hidden');
+      }
+    } catch (err) {
+      // transient network hiccup while polling -- keep trying
+    }
+  }, 1800);
+}
+
+resetLink.addEventListener('click', () => {
+  if (pollTimer) clearInterval(pollTimer);
+  selectedFile = null;
+  fileInput.value = '';
+  filenameChip.style.display = 'none';
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = 'Generate report';
+  viewProgress.classList.add('hidden');
+  viewUpload.classList.remove('hidden');
+});
+</script>
+
+</body>
+</html>

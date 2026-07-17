@@ -1,0 +1,25 @@
+{
+    "domain": "education",
+    "subdomain": "technology",
+    "document_type": "technical documentation",
+    "topics": [
+        "TTC 2.0",
+        "hardware design",
+        "firmware updates",
+        "documentation revisions"
+    ],
+    "keywords": [
+        "TTC 2.0",
+        "SpaceLab",
+        "PCB",
+        "firmware",
+        "documentation",
+        "Creative Commons",
+        "Florianópolis",
+        "Brazil",
+        "Eduardo Augusto Bezerra",
+        "Gabriel Mariano Marcelino",
+        "André Martins Pio de Mattos",
+        "Miguel Boing"
+    ]
+}

@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "organizations": [
+            "SpaceLab",
+            "Universidade Federal de Santa Catarina"
+        ],
+        "people": [
+            "Eduardo Augusto Bezerra",
+            "Gabriel Mariano Marcelino",
+            "André Martins Pio de Mattos",
+            "Miguel Boing",
+            "Carlos Augusto Porto Freitas",
+            "Sara Vega Martinez",
+            "Vitória Beatriz Bianchin",
+            "Yan Castro de Azeredo"
+        ],
+        "technologies": [
+            "TTC 2.0",
+            "PC-104 bus",
+            "NGHam"
+        ],
+        "locations": [
+            "Florianópolis",
+            "Brazil"
+        ]
+    },
+    "relationships": [
+        {
+            "source": "SpaceLab",
+            "relationship": "located_in",
+            "target": "Florianópolis"
+        },
+        {
+            "source": "Universidade Federal de Santa Catarina",
+            "relationship": "located_in",
+            "target": "Florianópolis"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "documented_by",
+            "target": "SpaceLab"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "documented_by",
+            "target": "Universidade Federal de Santa Catarina"
+        },
+        {
+            "source": "Eduardo Augusto Bezerra",
+            "relationship": "is_project_chief_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Gabriel Mariano Marcelino",
+            "relationship": "is_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "André Martins Pio de Mattos",
+            "relationship": "is_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Miguel Boing",
+            "relationship": "is_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Carlos Augusto Porto Freitas",
+            "relationship": "is_contributing_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Sara Vega Martinez",
+            "relationship": "is_contributing_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Vitória Beatriz Bianchin",
+            "relationship": "is_contributing_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "Yan Castro de Azeredo",
+            "relationship": "is_contributing_author_of",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "published",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "designed_for",
+            "target": "nanosatellites"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "developed_for",
+            "target": "GOLDS-UFSC CubeSat Mission"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "part_of",
+            "target": "FloripaSat-2 platform"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "upgrade_from",
+            "target": "TTC of FloripaSat-1"
+        },
+        {
+            "source": "TTC 2.0",
+            "relationship": "available_on",
+            "target": "GitHub"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "produced",
+            "target": "FloripaSat-2 Documentation"
+        },
+        {
+            "source": "Gabriel Mariano Marcelino",
+            "relationship": "co-authored",
+            "target": "Floripasat-2: An open-source platform for cubesats"
+        },
+        {
+            "source": "André Martins Pio de Mattos",
+            "relationship": "co-authored",
+            "target": "Floripasat-2: An open-source platform for cubesats"
+        },
+        {
+            "source": "Eduardo Augusto Bezerra",
+            "relationship": "co-authored",
+            "target": "Floripasat-2: An open-source platform for cubesats"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "developed",
+            "target": "Telemetry, Tracking and Command"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "developed",
+            "target": "Telemetry, Tracking and Command 2.0"
+        },
+        {
+            "source": "Gabriel Mariano Marcelino",
+            "relationship": "documented",
+            "target": "PyNGHam library"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "developed",
+            "target": "TTC 2.0"
+        },
+        {
+            "source": "SpaceLab",
+            "relationship": "developed",
+            "target": "SpaceLab Transmitter"
+        },
+        {
+            "source": "NGHam",
+            "relationship": "related_to",
+            "target": "TTC 2.0"
+        }
+    ],
+    "concepts": {
+        "core_concepts": [
+            "Telemetry",
+            "Tracking",
+            "Command",
+            "Nanosatellites",
+            "Firmware",
+            "Hardware",
+            "PC-104 Bus",
+            "Electrical Interfaces",
+            "Radio Frequency Communication",
+            "Microcontroller",
+            "Sensors",
+            "Modulation Techniques",
+            "Communication Protocols",
+            "Software Development",
+            "Documentation",
+            "Assembly Instructions"
+        ]
+    }
+}

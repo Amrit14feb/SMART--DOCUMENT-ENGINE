@@ -1,0 +1,314 @@
+{
+    "doc_id": "DOC001",
+    "title": "TTC 2.0 Documentation",
+    "source_file": "bdca5b860f2c.pdf",
+    "domain": "",
+    "doc_type": "",
+    "pages": [
+        {
+            "page_number": 1,
+            "raw_text": "SLB-TTC2-DOC-v1.0\nTTC 2.0 Documentation\nTTC 2.0 Documentation\nSpaceLab, Universidade Federal de Santa Catarina, Florianópolis - Brazil\nSeptember 2024\n",
+            "char_count": 150
+        },
+        {
+            "page_number": 2,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 3,
+            "raw_text": "TTC 2.0 Documentation\nSeptember, 2024\nProject Chief:\nEduardo Augusto Bezerra <eduardo.bezerra@spacelab.ufsc.br>\nAuthors:\nGabriel Mariano Marcelino <gabriel.marcelino@spacelab.ufsc.br>\nAndré Martins Pio de Mattos <andre.mattos@spacelab.ufsc.br>\nMiguel Boing <miguel.boing@spacelab.ufsc.br>\nContributing Authors:\nCarlos Augusto Porto Freitas\nSara Vega Martinez\nVitória Beatriz Bianchin\nYan Castro de Azeredo\nRevision Control:\nVersion\nAuthor\nChanges\nDate\nv0.0\nG. M. Marcelino\nDocument creation\n2021/04/01\nv0.1\nG. M. Marcelino\nFirst release\n2021/06/16\nv0.2\nG. M. Marcelino\nGeneral improvements and\nupdates\n2022/05/17\nv0.3\nG. M. Marcelino, M. Boing\nGeneral improvements and\nupdates\n2022/11/04\nv0.4\nM. Boing\nFirmware updates\n2023/03/19\nv0.5\nM. Boing\nFirmware updates\n2023/11/01\nv0.6\nM. Boing\nFirmware updates\n2024/03/14\nv1.0\nG. M. Marcelino, M. Boing\nStable release\n2024/09/05\n© 2024 by SpaceLab. TTC 2.0 Documentation. This work is licensed under the Creative\nCommons Attribution-ShareAlike 4.0 International License. To view a copy of this license,\nvisit http://creativecommons.org/licenses/by-sa/4.0/.\n",
+            "char_count": 1099
+        },
+        {
+            "page_number": 4,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 5,
+            "raw_text": "List of Figures\n1.1\n3D view of the TTC 2.0 PCB. . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n1.2\nProduct tree of the TTC 2.0 module. . . . . . . . . . . . . . . . . . . . . . . .\n2\n2.1\nBlock diagram of the TTC 2.0 hardware.\n. . . . . . . . . . . . . . . . . . . .\n3\n2.2\nTop and bottom sides of the TTC 2.0 board.\n. . . . . . . . . . . . . . . . . .\n4\n2.3\nReference diagram of the PC-104 bus (top view of a generic module). . . .\n5\n2.4\nBoard dimensions for the TTC 2.0 module. . . . . . . . . . . . . . . . . . . .\n11\n2.5\nTop layer of the TTC 2.0 layout. . . . . . . . . . . . . . . . . . . . . . . . . .\n12\n2.6\nBottom layer of the TTC 2.0 layout. . . . . . . . . . . . . . . . . . . . . . . .\n13\n2.7\nBlock diagram of the RF4463F30 module. . . . . . . . . . . . . . . . . . . .\n13\n3.1\nProduct tree of the firmware of the TTC 2.0 module.\n. . . . . . . . . . . . .\n16\n3.2\nExample of log feedback received from TTC 2.0 . . . . . . . . . . . . . . . .\n19\n4.1\nFormat of an NGHam packet. . . . . . . . . . . . . . . . . . . . . . . . . . . .\n24\n4.2\nTTC 2.0 flowchart of execution. . . . . . . . . . . . . . . . . . . . . . . . . . .\n27\n4.3\nEPS Server communication diagram description.\n. . . . . . . . . . . . . . .\n28\n4.4\nOBDH Server communication diagram description. . . . . . . . . . . . . . .\n29\n5.1\nStep 1 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n32\n5.2\nStep 2 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n32\n5.3\nStep 3 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n33\n5.4\nStep 4 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n34\n5.5\nStep 5 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n35\n5.6\nStep 6 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n36\n5.7\nStep 7 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n37\n5.8\nStep 8 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n38\n5.9\nStep 9 of the radio configuration.\n. . . . . . . . . . . . . . . . . . . . . . . .\n39\n5.10 Step 10 of the radio configuration. . . . . . . . . . . . . . . . . . . . . . . . .\n40\n5.11 Step 11 of the radio configuration. . . . . . . . . . . . . . . . . . . . . . . . .\n41\n5.12 Step 12 of the radio configuration. . . . . . . . . . . . . . . . . . . . . . . . .\n42\n5.13 Step 13 of the radio configuration. . . . . . . . . . . . . . . . . . . . . . . . .\n43\n5.14 Step 14 of the radio configuration. . . . . . . . . . . . . . . . . . . . . . . . .\n44\n5.15 New CCS project window. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n45\n5.16 CCS project’s properties window. . . . . . . . . . . . . . . . . . . . . . . . . .\n46\nv\n",
+            "char_count": 2758
+        },
+        {
+            "page_number": 6,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 7,
+            "raw_text": "List of Tables\n2.1\nPC-104 bus pinout. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n6\n2.3\nDedicated electrical interfaces. . . . . . . . . . . . . . . . . . . . . . . . . . .\n9\n2.2\nPC-104 bus signal description. . . . . . . . . . . . . . . . . . . . . . . . . . .\n10\n3.1\nList of command’s requests. . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n15\n3.2\nFormat of the command’s answers. . . . . . . . . . . . . . . . . . . . . . . . .\n15\n3.3\nVariables and parameters of the TTC 2.0. . . . . . . . . . . . . . . . . . . . .\n18\n3.4\nList of TTC 2.0 tasks with configuration parameters.\n. . . . . . . . . . . . .\n20\n4.1\nNGHam packets sizes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n25\n4.2\nNGHam header flags. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n25\n4.3\nNGHam parity sizes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n26\n4.4\nEPS Server configuration parameter.\n. . . . . . . . . . . . . . . . . . . . . .\n28\n4.5\nOBDH Server configuration parameter. . . . . . . . . . . . . . . . . . . . . .\n29\nvii\n",
+            "char_count": 1087
+        },
+        {
+            "page_number": 8,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 9,
+            "raw_text": "Nomenclature\nEM\nEngineering Model.\nEPS\nElectric Power System.\nFEC\nForward Error Correction.\nFM\nFlight Model.\nGFSK\nGaussian Frequency Shift Keying.\nGMSK\nGaussian Minimum Shift Keying.\nGOLDS\nGlobal Open coLlecting Data System.\nHAL\nHardware Abstraction Layer.\nI2C\nInter-Integrated Circuit.\nJTAG\nJoint Test Action Group.\nNGHam\nNext Generation Ham Radio.\nOBDH\nOn-Board Data Handling.\nPCB\nPrinted Circuit Board.\nRAM\nRandom Access Memory.\nRF\nRadio Frequency.\nRS\nReed-Solomon.\nRTOS\nReal Time Operating System.\nSDR\nSoftware-Defined Radio.\nSPI\nSerial Peripheral Interface.\nSRAM\nStatic Random Access Memory.\nTTC\nTelemetry, Tracking and Command.\nUART\nUniversal Asynchronous Receiver / Transmitter.\nuC\nMicroController.\nUFSC\nUniversidade Federal de Santa Catarina.\nix\n",
+            "char_count": 754
+        },
+        {
+            "page_number": 10,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 11,
+            "raw_text": "Contents\nList of Figures\nv\nList of Tables\nvii\nNomenclature\nix\n1\nIntroduction\n1\n1.1\nProduct tree . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\n2\nHardware\n3\n2.1\nSpecifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n3\n2.2\nElectrical interfaces\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n4\n2.2.1\nPC-104 bus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n5\n2.2.2\nDedicated electrical interfaces . . . . . . . . . . . . . . . . . . . . . .\n5\n2.3\nMechanical interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n9\n2.4\nPrinted Circuit Board\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n10\n2.4.1\nDimensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n10\n2.4.2\nLayout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n10\n2.5\nPeripherals\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n11\n2.5.1\nPower sensor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n11\n2.5.2\nExternal watchdog timer . . . . . . . . . . . . . . . . . . . . . . . . .\n12\n2.5.3\nRadio module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n12\n3\nFirmware\n15\n3.1\nProduct tree . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n15\n3.2\nCommands . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n15\n3.3\nVariables and Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n16\n3.4\nLayers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n18\n3.4.1\nHardware Abstraction Layer . . . . . . . . . . . . . . . . . . . . . . .\n18\n3.4.2\nDrivers\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n18\n3.4.3\nDevices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n18\n3.4.4\nRTOS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n18\n3.4.5\nSystem\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n19\n3.4.6\nTasks\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n20\n3.4.7\nLibraries\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n21\n3.4.8\nTests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n21\nxi\n",
+            "char_count": 2320
+        },
+        {
+            "page_number": 12,
+            "raw_text": "Contents\n4\nOperation\n23\n4.1\nPacket transmission\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n23\n4.2\nTelecommand reception\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n23\n4.3\nCommunication protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n23\n4.3.1\nPacket fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n24\n4.3.2\nScrambling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n26\n4.4\nFlow of execution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n27\n4.5\nServer parameter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n28\n4.5.1\nEPS server . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n28\n4.5.2\nOBDH server . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n28\n5\nAssembly instructions\n31\n5.1\nRadio configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n31\n5.1.1\nSteps\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n31\n5.1.2\nFinal remarks\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n39\n5.2\nPowering the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n39\n5.3\nCompiling, building and flashing the source code . . . . . . . . . . . . . . .\n40\n5.3.1\nImporting the source code in the CCS IDE\n. . . . . . . . . . . . . .\n41\n5.3.2\nCustomize the project . . . . . . . . . . . . . . . . . . . . . . . . . . .\n43\n5.3.3\nCompiling and building . . . . . . . . . . . . . . . . . . . . . . . . . .\n43\n5.3.4\nFlashing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n44\n5.4\nReceiving and sending telecommands . . . . . . . . . . . . . . . . . . . . . .\n44\nReferences\n48\nxii\n",
+            "char_count": 1731
+        },
+        {
+            "page_number": 13,
+            "raw_text": "CHAPTER 1\nIntroduction\nThe TTC 2.0 is a Telemetry, Tracking and Command module designed for nanosatellites. It\nis one of the service modules developed for the GOLDS-UFSC CubeSat Mission [1], and\npart of the FloripaSat-2 platform [2].\nThe module is a direct upgrade from the TTC of FloripaSat-1 [3], which grants a\nflight heritage rating. The improvements focus on providing a cleaner and more generic\nimplementation than the previous version, more reliability in software and hardware im-\nplementations, and adaptations for the new mission requirements. All the project, source,\nand documentation files are available freely on a GitHub repository [4] under the GPLv3\n(firmware) and CERN OHLv2 (hardware) licenses.\nFigure 1.1: 3D view of the TTC 2.0 PCB.\n1.1\nProduct tree\nThe product tree of the TTC 2.0 module can be divided into three branches: hardware,\nfirmware, and documentation. A diagram of the product tree is available in Figure 1.2.\ns\n1\n",
+            "char_count": 947
+        },
+        {
+            "page_number": 14,
+            "raw_text": "Chapter 1. Introduction\nTTC 2.0\nHardware\nFirmware\nDocumentation\nInterface Control\nDocument (ICD)\nDesign Definition\nFile (DDF)\nBlock Diagram\nSchematics\nPCB Layout\nHAL\nDrivers\nDevices\nRTOS\nSystem\nTasks\nTests\nAssembly\nInstructions\nV&V Procedure\nUsage Instructions\nFigure 1.2: Product tree of the TTC 2.0 module.\n2\n",
+            "char_count": 311
+        },
+        {
+            "page_number": 15,
+            "raw_text": "CHAPTER 2\nHardware\nThis chapter presents a description of the hardware project of the TTC 2.0 module. As the\nprimary reference, a block diagram can be seen in Figure 2.1. Also, a 3D model of both\nsides of the PCB is available in Figure 2.2.\nMSP430F6659\nMSP430F6659\nAntenna\nRF\nAntenna\nPC\nPC104\nJTAG\nTTC Board\nUART\nI2C Buﬀer\nRF4463F30\nSPI\nUART\nGPIO\nI2C\nRF4463F30\nI2C Buﬀer\nVoltage/Current\nSensors\nVoltage/Current\nSensors\nRF\nI2C\nPC\nJTAG\nUART\nSPI\nGPIO\nSPI/GPIO\nSPI/GPIO\nI2C\nI2C\nI2C\nI2C\nFigure 2.1: Block diagram of the TTC 2.0 hardware.\nThe following sections present a further description of the hardware project.\n2.1\nSpecifications\nThe TTC 2.0 has two microcontrollers (MSP430FR6659) that run at a clock of 32 MHz, a\nRAM of 64 kB (SRAM), a flash memory of 512 kB for code storage, and another one of 128\nkB for data storage. The TTC 2.0 also has current, voltage, and temperature sensors and\ntwo radio modules for RF communication. A brief description of the general specifications\nof the TTC 2.0 module is available below:\n• Microcontroller: MSP430F6659\n3\n",
+            "char_count": 1055
+        },
+        {
+            "page_number": 16,
+            "raw_text": "Chapter 2. Hardware\n(a) Top side.\n(b) Bottom side.\nFigure 2.2: Top and bottom sides of the TTC 2.0 board.\n• Clock: 32 MHz\n• Memories:\n– RAM: 64 kB (SRAM)\n– Flash: 512 kB (code) and 128 kB (storage)\n• Sensors: Voltage, current and temperature\n• Modulation: (G)FSK and/or (G)MSK\n• Baudrate: 1200 to 9600 bps\n• Frequency: 145-146, 400-402, 435-438, or 468-469 MHz bands\n• Protocol: NGHam\n• Interfaces: UART, I2C and SPI\n• Mass: 73 g\n• Main bus: PC-104 standard\n2.2\nElectrical interfaces\nBelow is a description of all available electrical interfaces of the TTC 2.0 module. The\ninterfaces can be divided into PC-104 bus and dedicated interfaces.\n4\n",
+            "char_count": 643
+        },
+        {
+            "page_number": 17,
+            "raw_text": "2.2. Electrical interfaces\n2.2.1\nPC-104 bus\nThe connector PC-104 is a junction of two double rows 26 pin headers (SSW-126-04-G-D\nby default). These connectors create a solid 104-pin interconnection across the different\nsatellite modules. Table 2.1 provides the connector pinout1 for the pins that are connected\nto the module. A reference of the pin’s position can also be seen in Figure 2.3, and a\ndescription of the signal is available in Table 2.2.\n1-2\n3-4\n5-6\n7-8\n9-10\n11-12\n13-14\n15-16\n17-18\n19-20\n21-22\n23-24\n25-26\n27-28\n29-30\n31-32\n33-34\n35-36\n37-38\n39-40\n41-42\n43-44\n45-46\n47-48\n49-50\n51-52\n1-2\n3-4\n5-6\n7-8\n9-10\n11-12\n13-14\n15-16\n17-18\n19-20\n21-22\n23-24\n25-26\n27-28\n29-30\n31-32\n33-34\n35-36\n37-38\n39-40\n41-42\n43-44\n45-46\n47-48\n49-50\n51-52\nH1-H2\nH2-51\nH1-50\nFigure 2.3: Reference diagram of the PC-104 bus (top view of a generic module).\nThis project’s distribution pattern of pins is a mix of multiple patterns from CubeSat\nmodule manufacturers, like GomSpace, ISISpace, and EnduroSat. Some pins are posi-\ntioned to attend to specific project requirements; this way, it is possible that the adopted\npattern is only partially compatible with some commercial modules or other custom projects.\n2.2.2\nDedicated electrical interfaces\nThe module also contains other electrical interfaces through pin headers and PicoBlade\nconnectors that are used to flash code and as debug port of microcontrollers (CN5, CN3,\nCN4, CN6) and serial communication for a status report and log messages (CN7, CN8).\nThe C9 connector switches the TTC 2.0 power supply to the MSP-FET. The CN1 and CN2\nare antenna interfaces (I2C bus and power), and Y0, Y1 are MCX connectors to be used\n1This pinout is simplified since additional interfaces were omitted.\n5\n",
+            "char_count": 1733
+        },
+        {
+            "page_number": 18,
+            "raw_text": "Chapter 2. Hardware\nPin Row\nH1 Odd\nH1 Even\nH2 Odd\nH2 Even\n1-2\n-\n-\n-\n-\n3-4\n-\n-\n-\n-\n5-6\n-\n-\nRA_1_UART_RX\n-\n7-8\nGPIO_6\nGPIO_7\nRA_1_UART_TX\nGPIO_0\n9-10\nRA_1_SPI_INT\nRA_1_EN\n-\n-\n11-12\nRA_0_SPI_INT\nRA_0_EN\nRA_1_SPI_MOSI\nRA_1_SPI_CLK\n13-14\n-\n-\nRA_1_SPI_CS\nRA_1_SPI_MISO\n15-16\n-\n-\n-\n-\n17-18\n-\n-\n-\nGPIO_1\n19-20\n-\nGPIO_2\n-\nGPIO_3\n21-22\n-\n-\n-\nGPIO_4\n23-24\n-\n-\n-\n-\n25-26\n-\n-\n-\n-\n27-28\n-\n-\nVCC_3V3\nVCC_3V3\n29-30\nGND\nGND\nGND\nGND\n31-32\nGND\nGND\nGND\nGND\n33-34\n-\n-\n-\n-\n35-36\nRA_0_SPI_CLK\n-\nVCC_3V3_ANT\nVCC_3V3_ANT\n37-38\nRA_0_SPI_MISO\n-\n-\n-\n39-40\nRA_0_SPI_MOSI\nRA_0_SPI_CS\n-\n-\n41-42\n-\n-\n-\nGPIO_5\n43-44\n-\n-\n-\n-\n45-46\n-\n-\n-\n-\n47-48\n-\n-\n-\n-\n49-50\nVCC_5V_RA_0\nVCC_5V_RA_0\n-\n-\n51-52\nVCC_6V_RA_1\nVCC_6V_RA_1\n-\n-\nTable 2.1: PC-104 bus pinout.\nas the RF interface with the antennas. More details of each of these connectors, like the\npinout, can be seen in Table 2.3.\nConnector\nImage\nInterface\nType\nPins\nCN1\nI2C\nPicoBlade\n3V3\n3V3\nI2C_SDA\nI2C_SCL\nGND\nGND\nContinues on next page\n6\n",
+            "char_count": 952
+        },
+        {
+            "page_number": 19,
+            "raw_text": "2.2. Electrical interfaces\nCN2\nI2C\nPicoBlade\n3V3\n3V3\nI2C_SDA\nI2C_SCL\nGND\nGND\nCN5\nJTAG\nPicoBlade\n3V3_JTAG\nTDO_TDI\nTCK\nUART_TX\nUART_RX\nGND\nCN6\nJTAG\nPicoBlade\n3V3_JTAG\nTDO_TDI\nTCK\nUART_TX\nUART_RX\nGND\nCN7\nUART\nPinHeader\nTX\nRX\nGND\nContinues on next page\n7\n",
+            "char_count": 251
+        },
+        {
+            "page_number": 20,
+            "raw_text": "Chapter 2. Hardware\nCN8\nUART\nPicoBlade\nTX\nRX\nGND\nCN9\nJumper\nPin Header\n3V3_JTAG\n3V3\nCN3\nJTAG\nPin Header\nTDO_TDI\n3V3_JTAG\nNone\nNone\nNone\nNone\nTCK\nNone\nGND\nNone\nNone\nUART_TX\nNone\nUART_RX\nContinues on next page\n8\n",
+            "char_count": 210
+        },
+        {
+            "page_number": 21,
+            "raw_text": "2.3. Mechanical interfaces\nCN4\nJTAG\nPin Header\nTDO_TDI\n3V3_JTAG\nNone\nNone\nNone\nNone\nTCK\nNone\nGND\nNone\nNone\nUART_TX\nNone\nUART_RX\nY0\nRF\nMCX\nRF_SIGNAL\nRF_GND\nY1\nRF\nMCX\nRF_SIGNAL\nRF_GND\nTable 2.3: Dedicated electrical interfaces.\n2.3\nMechanical interfaces\nThe TTC 2.0 board has four mounting holes to fix the module into the CubeSat mechanical\nstructure. These mounting holes are 3.2 mm in diameter and positioned on each corner of\nthe PCB. These holes can be seen in Figures 2.2(a) and 2.2(b).\n9\n",
+            "char_count": 493
+        },
+        {
+            "page_number": 22,
+            "raw_text": "Chapter 2. Hardware\nSignal\nPin(s)\nDescription\nGND\nH1-29/30/31/32,\nH2-29/30/31/32\nGround reference\nVCC_3V3\nH2-27, H2-28\nTTC power supply (3,3 V)\nVCC_3V3_ANT\nH2-35, H2-36\nAntenna power supply (3,3 V)\nVCC_5V_RA_0\nH1-49, H1-50\nRadio 0 power supply (5 V)\nVCC_6V_RA_1\nH1-51, H1-52\nRadio 1 power supply (6 V)\nRA_0_SPI_CLK\nH1-35\nCLK signal of the radio 0 SPI bus\nRA_0_SPI_MISO\nH1-37\nMISO signal of the radio 0 SPI bus\nRA_0_SPI_MOSI\nH1-39\nMOSI signal of the radio 0 SPI bus\nRA_0_SPI_CS\nH1-40\nCS signal of the radio 0 SPI bus\nRA_0_SPI_INT\nH1-11\nINT signal of the radio 0 SPI bus\nRA_1_SPI_CLK\nH2-12\nCLK signal of the radio 0 SPI bus\nRA_1_SPI_MISO\nH2-14\nMISO signal of the radio 0 SPI bus\nRA_1_SPI_MOSI\nH2-11\nMOSI signal of the radio 0 SPI bus\nRA_1_SPI_CS\nH1-13\nCS signal of the radio 0 SPI bus\nRA_1_SPI_INT\nH1-9\nINT signal of the radio 0 SPI bus\nRA_1_UART_RX\nH2-5\nRX signal of the radio 1 UART\nRA_1_UART_TX\nH2-7\nTX signal of the radio 1 UART\nRA_0_EN\nH1-11\nRadio 0 power enable\nRA_1_EN\nH1-9\nRadio 1 power enable\nGPIO_N\nH1-7/8/19,\nH2-8/18/20/22/42\nGPIO pin (not used)\nTable 2.2: PC-104 bus signal description.\n2.4\nPrinted Circuit Board\nThis section presents some detailed information about the PCB of the TTC 2.0 module.\n2.4.1\nDimensions\nThe TTC PCB dimensions follow the CubeSats industry standards, with a size of 89.15 mm\nby 92.13 mm [5]. The outline is specifically defined to improve the physical integration of\nmodules and payloads into the mechanical structure. A drawing with the board dimensions\nis available in Figure 2.4.\n2.4.2\nLayout\nThe TTC 2.0 module contains only two layers: top and bottom, as presented in Figures\n2.2(a) and 2.2(b). To design the layout, the Altium Designer2 software was used.\nSimple PCBs with common manufacturing specifications were used to test and de-\nvelop the module. These PCBs were defined as Engineering Models (EM). The Flight\nModel (FM, or the boards that can fly with the satellite) of the boards have the following\nmanufacturing specifications:\n2https://www.altium.com/\n10\n",
+            "char_count": 2008
+        },
+        {
+            "page_number": 23,
+            "raw_text": "2.5. Peripherals\nFigure 2.4: Board dimensions for the TTC 2.0 module.\n• PCB specs.: IPC 6012 Class 3\n• PCB thickness: 1.6 mm\n• Material: TG170 FR-4\n• Surface finish: ENIG\n• Board finish: Conformal coating application\n2.5\nPeripherals\nThe TTC 2.0 have some peripherals besides the microcontrollers, like sensors, watchdog\ntimers, and radio modules. These peripherals are better described in this section.\n2.5.1\nPower sensor\nThe board has power sensors (model INA226AQDGSRQ1 from Texas Instruments) that use\nan I2C interface to communicate with the microcontroller. There are four of these sensors\nin the module, one for each microcontroller and one for each radio module. It monitors\nvoltage and current from a given bus through a shunt resistor (with a resistance of 0.1 Ω).\nThe final measurement is continuous and made by an average of 128 measurements with\nan interval of 588 µs between each other.\n11\n",
+            "char_count": 903
+        },
+        {
+            "page_number": 24,
+            "raw_text": "Chapter 2. Hardware\nFigure 2.5: Top layer of the TTC 2.0 layout.\n2.5.2\nExternal watchdog timer\nBesides the internal watchdog of the microcontroller, there is also a redundant external\none. For that, the TPS3823 IC from Texas Instruments is used. It has an integrated voltage\nmonitor and a watchdog timer, with a timeout of 1600 ms. The boards have two of these\nICs, one for each microcontroller.\n2.5.3\nRadio module\nOne of the main components of the board is the radio module (NiceRF RF4463F30), which\nuses an SPI interface to be controlled by the microcontroller. The radio has a dedicated\npower source of 5 V directly from the PC-104 bus. The output power of the RF signal\ngenerated by the radio is 30 dBm (1 W). The radio is half-duplex and has an integrated\npower amplifier and an RF switch, as shown in Figure 2.7.\n12\n",
+            "char_count": 822
+        },
+        {
+            "page_number": 25,
+            "raw_text": "2.5. Peripherals\nFigure 2.6: Bottom layer of the TTC 2.0 layout.\nFigure 2.7: Block diagram of the RF4463F30 module.\n13\n",
+            "char_count": 119
+        },
+        {
+            "page_number": 26,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 27,
+            "raw_text": "CHAPTER 3\nFirmware\nThis chapter describes the main characteristics of the firmware part of the TTC module.\n3.1\nProduct tree\nThe product tree of the firmware part of the TTC 2.0 module is available in Figure 3.1.\nThis product tree follows the architecture of the firmware, being divided according to the\nfirmware layers.\n3.2\nCommands\nTo externally control and access the TTC module, some commands are available through the\nserial interfaces of the board. The commands are almost identical for both microcontrollers\n(except the command answering behavior) and are available on all interfaces. A list with\nthe commands is available in Table 3.1. The format of the commands answers can be seen\nin Table 3.2.\nID\nName\nContent\nInterface\n0\nNOP\nNone\nSPI\n1\nRead parameter\nCommand ID (1B) + Parameter ID (1B)\nSPI\n2\nWrite parameter\nCommand ID (1B) + Parameter ID (1B) + Value (4B)\nSPI\n3\nTransmit packet\nCommand ID (1B) + Packet length (1B) + Packet (1-220B)\nSPI/UART\n4\nReceive packet\nCommand ID (1B)\nSPI\nTable 3.1: List of command’s requests.\nID\nName\nContent\n1\nRead parameter\nCommand ID (1B) + Parameter ID (1B) + Value (4B)\n2\nWrite parameter\nNone\n3\nTransmit packet\nNone\n4\nReceive packet\nCommand ID (1B) + Packet(1-220B)\nTable 3.2: Format of the command’s answers.\nA description of each command is available below and the details about the protocol\ncommunication are available at section 4.5.\n• Read parameter/variable (ID = 1): This command is used to read a parameter or\nvariable of the TTC module (see Table 3.3).\n15\n",
+            "char_count": 1508
+        },
+        {
+            "page_number": 28,
+            "raw_text": "Chapter 3. Firmware\nDrivers\nDevices\nTasks\nADC\nFlash\nGPIO\nI2C\nINA22x\nAntS\nSi446x\nSPI (Master)\nSPI (Slave)\nTPS382x\nWDT\nUART\nAntenna\nMedia\nPower Sensor\nRadio\nTemperature\nSensor\nWatchdog\nLED\nHeartbeat\nRadio Reset\nRead Sensors\nStartup\nSystem Reset\nTime Control\nUplink Manager\nDownlink Manager\nTTC 2.0\nFirmware\nTests\nRTOS\nFreeRTOS\nHAL\nDriverLib\nSystem\nClocks\nHooks\nSetup\nLog\nDrivers\nDevices\nMockups\nLibraries\nContainers\nNGHam\nOBDH Server\nEPS Server\nWatchdog\nReset\nOBDH\nEPS\nFigure 3.1: Product tree of the firmware of the TTC 2.0 module.\n• Write parameter/variable (ID = 2): This command is used to write a value to a given\nparameter or variable when allowed (see Table 3.3).\n• Transmit packet (ID = 3): This command is used to transmit a packet through the\nradio link of each microcontroller.\n• Receive packet (ID = 4): This command is used to read a received packet through\nthe radio link (stored in the internal FIFO of the microcontrollers of the TTC).\n3.3\nVariables and Parameters\nA list of all the variables of TTC with their identification number (ID) and variable type\nthat can be read from the sensors and peripherals can be seen in Table 3.3.\nID\nName/Description\nType\nAccess\n0\nDevice ID (0xCC2A or 0xCC2B)\nuint16\nR\n1\nHardware version\nuint8\nR\n16\n",
+            "char_count": 1248
+        },
+        {
+            "page_number": 29,
+            "raw_text": "2\nFirmware version (ex.: “v1.2.3” = 0x00010203)\nuint32\nR\n3\nTime counter in milliseconds\nuint32\nR\n4\nReset counter\nuint16\nR\n5\nLast reset cause:\nuint8\nR\n- 0x00 = No interrupt pending\n- 0x02 = Brownout (BOR)\n- 0x04 = RST/NMI (BOR)\n- 0x06 = PMMSWBOR (BOR)\n- 0x08 = Wakeup from LPMx.5 (BOR)\n- 0x0A = Security violation (BOR)\n- 0x0C = SVSL (POR)\n- 0x0E = SVSH (POR)\n- 0x10 = SVML_OVP (POR)\n- 0x12 = SVMH_OVP (POR)\n- 0x14 = PMMSWPOR (POR)\n- 0x16 = WDT time out (PUC)\n- 0x18 = WDT password violation (PUC)\n- 0x1A = Flash password violation (PUC)\n- 0x1C = Reserved\n- 0x1E = PERF peripheral/configuration area fetch (PUC)\n- 0x20 = PMM password violation (PUC)\n- 0x22 to 0x3E = Reserved\n6\nInput voltage of the µC in mV\nuint16\nR\n7\nInput current of the µC in mA\nuint16\nR\n8\nTemperature of the µC in K\nuint16\nR\n9\nInput voltage of the radio in mV\nuint16\nR\n10\nInput current of the radio in mA\nuint16\nR\n11\nTemperature of the radio in K\nuint16\nR\n12\nLast valid command (uplink packet ID)\nuint8\nR\n13\nRSSI of the last valid telecommand\nuint16\nR\n14\nTemperature of the antenna module in K\nuint16\nR\n15\nAntenna module status bits:\nuint16\nR\n- Bit 15: The antenna 1 is deployed (0) or not (1)\n- Bit 14: Cause of the latest activation stop for antenna 1\n- Bit 13: The antenna 1 deployment is active (1) or not (0)\n- Bit 11: The antenna 2 is deployed (0) or not (1)\n- Bit 10: Cause of the latest activation stop for antenna 2\n- Bit 9: The antenna 2 deployment is active (1) or not (0)\n- Bit 8: The antenna is ignoring the deployment switches (1) or\nnot (0)\n- Bit 7: The antenna 3 is deployed (0) or not (1)\n- Bit 6: Cause of the latest activation stop for antenna 3\n- Bit 5: The antenna 3 deployment is active (1) or not (0)\n- Bit 4: The antenna system independent burn is active (1) or\nnot (0)\n- Bit 3: The antenna 4 is deployed (0) or not (1)\n- Bit 2: Cause of the latest activation stop for antenna 4\n- Bit 1: The antenna 4 deployment is active (1) or not (0)\n17\n",
+            "char_count": 1935
+        },
+        {
+            "page_number": 30,
+            "raw_text": "Chapter 3. Firmware\n- Bit 0: The antenna system is armed (1) or not (0)\n16\nAntenna deployment status (0=never executed, 1=executed)\nuint8\nR\n17\nAntenna deployment hibernation (0=never executed,\n1=executed)\nuint8\nR\n18\nTX enable (0=off, 1=on)\nuint8\nR/W\n19\nTX packet counter\nuint32\nR\n20\nRX packet counter (valid packets)\nuint32\nR\n21\nTX packets available in the FIFO buffer\nuint8\nR\n22\nRX packets available in the FIFO buffer\nuint8\nR\n23\nNumber of bytes of the first available packet in the RX buffer\nuint16\nR\n24\nReset TTC 2.0 Module (1=starts reset sequence)\nuint8\nW\nTable 3.3: Variables and parameters of the TTC 2.0.\nEach variable can be read or written using the commands “Read Parameter” and/or\n“Write Parameter”. Some variables can just be read, as seen in the most right column of\nTable 3.3. When a variable is less than 32 bits long, it is left filled with zeros during a\nread or write operation (ex.: the value 0xAB becomes 0x000000AB).\n3.4\nLayers\nThe firmware flow of development goes from the low-level implementation (far right), with\nHAL being register-level operation, to Tasks Layer with very abstract and high-level code.\n3.4.1\nHardware Abstraction Layer\nThe HAL layer is the API DriverLib developed by Texas Instruments; it includes register\nmanipulating functions to accelerate development. The TTC 2.0 uses HAL to handle GPIO\noperations and serial communications such as SPI, UART, and I2C.\n3.4.2\nDrivers\nDriver Layer is created to have the flexibility of the HAL layer but contains only the\nnecessary abstraction to be still generic enough to support all the functionalities needed\nin Devices or other Drivers modules.\n3.4.3\nDevices\nIn this level of abstraction, the devices are used to create specific configurations with the\nDrivers Layer to build functions used in the Tasks layer. In opposition to the Drivers layer,\nthe Devices do not communicate between themselves and are only used inside Tasks.\n3.4.4\nRTOS\nThe TTC 2.0 uses FreeRTOS kernel. Using an RTOS-based kernel enables the system\nto regularly maintain routine functions such as housekeeping, sensor reading, checking\nfor receptions, and dealing with specific delays used in hardware, such as the radio. The\npriority level of a task dictates who has the most preference for execution. Initial delay\n18\n",
+            "char_count": 2278
+        },
+        {
+            "page_number": 31,
+            "raw_text": "3.4. Layers\nand period are used to determine the delay time to execute the task initialization after\na boot; this regulates the time between the task executions. The stack is the amount of\nmemory delimited to execute a task.\n3.4.5\nSystem\nThe System layer is used for housekeeping and management routines; it contains the sys-\ntem log, clock setup, and hooks. Its executions occur in almost all the TTC 2.0 abstraction\nlayers (except the Tests layer), mostly for log purposes, as seen in Figure 3.2.\nFigure 3.2: Example of log feedback received from TTC 2.0\n19\n",
+            "char_count": 560
+        },
+        {
+            "page_number": 32,
+            "raw_text": "Chapter 3. Firmware\n3.4.6\nTasks\nTasks are the FreeRTOS threads equivalent and are the uppermost abstraction layer of\ncode inside the TTC 2.0 flow of execution. Each task is designated a priority level, initial\ndelay, period, and stack size as shown in Table 3.4.\nName\nPriority1\nInitial delay [ms]\nPeriod [ms]\nStack [bytes]\nAntenna Deployment\n6\n3600000\n100\n150\nDownlink Manager\n3\n550\n150\n2000\nEPS Server\n3\n10000\n750\n1000\nHeartbeat\n1\n2000\n500\n160\nOBDH Server\n5\n200\n100\n2000\nRadio Reset\n5\n60000\n60000\n128\nRead Antenna\n2\n2000\n60000\n150\nRead Sensors\n3\n2000\n60000\n128\nStartup\n6\n0\nAperiodic\n500\nSystem Reset\n2\n0\n36000000\n128\nTime Control\n3\n1000\n1000\n128\nUplink Manager\n3\n500\n300\n2000\nWatchdog Reset\n1\n0\n100\n150\nTable 3.4: List of TTC 2.0 tasks with configuration parameters.\nEach of the tasks presented in Table 3.4 is described below:\n• Antenna Deployment: Initialize the antenna sequence of deploy after\n• Downlink Manager: Monitors for radio request from other tasks and manages down-\nlink FIFO.\n• EPS Server: Read only transmit requests from UART bus.\n• Heartbeat: Blinks a status LED at a rate of 1 Hz. Both microcontrollers have a\nstatus LED. This LED indicates that the scheduler is up and running.\n• OBDH Server: Read requests and send response from the SPI bus.\n• Radio Reset: Resets the radio at 600 seconds.\n• Read Antenna: Reads antenna current status and temperature.\n• Read Sensors: Reads the uC and radio temperature and power consumption.\n• Startup: Initializes all the devices and peripherals, and variables of the TTC 2.0\nmodule (boot sequence).\n• System Reset: Resets the microcontroller by software every 10 hours.\n• Time Control: Manages the system time by loading the saving the time counter\nfrom/to the internal flash memory.\n20\n",
+            "char_count": 1745
+        },
+        {
+            "page_number": 33,
+            "raw_text": "3.4. Layers\n• Uplink Manager: Monitors the radio module for upcoming packages and stores it\nin memory.\n• Watchdog Reset: Resets both watchdog timers (internal and external) at every 100\nmilliseconds.\n3.4.7\nLibraries\nThe Libraries are used for algorithm purposes and are not related to any hardware. Their\nfunction removes the redundancy of creating multiple identical structures for different driver\nmodules.\n3.4.8\nTests\nTests are used to verify and validate the Drivers and Devices’ developed functionality.\nThere are three types of tests: the static test uses the MISRA-C: 2012 [6] guidelines to\ncheck for C safety standards, the unitary tests use the Cmocka2 library with mockups of\nthe hardware, to validate the module in an algorithmic level, and the last test verifies the\nintegration between hardware and firmware.\n2https://cmocka.org/\n21\n",
+            "char_count": 846
+        },
+        {
+            "page_number": 34,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 35,
+            "raw_text": "CHAPTER 4\nOperation\nThis chapter describes general aspects of the TTC operation, like details of the used\ncommunication protocol, how to transmit a packet, how the telecommand reception works,\nand so on.\n4.1\nPacket transmission\nTo transmit a packet, the command “Transmit Packet” must be used (section 3.2). When\nthe TTC receives this command through one of its command interfaces, a new NGHam\npacket is generated with the command content as the packet’s payload. After the NGHam\npacket is generated, it is transmitted immediately through the air using the respective\nTTC’s radio.\n4.2\nTelecommand reception\nWhen a new valid telecommand is received, it is stored in an internal queue with five\npositions and 300 bytes available for each position. The new packet is discarded if the\nqueue is full and there are no available positions to store the telecommands.\nA telecommand is only stored if it is a valid NGHam packet, and only the payload of\nthe NGHam packet is stored. Each telecommand can be up to 220 bytes long, according\nto the NGHam protocol definitions.\nThe received and stored telecommand can be read with the command read packet, as\ndescribed in section 3.2. After a telecommand is read, it is deleted from the internal queue\nof the TTC module. The number of available telecommands and the length in bytes of the\nfirst queue position can be read using the command “Read Parameter”, as also described\nin Sections 3.2 and 3.3.\n4.3\nCommunication protocol\nThe communication protocol used with the satellite is the NGHam [7]. The NGHam protocol\nstands for Next Generation Ham Radio, a protocol designed for packet communication. It\nis similar to the classical AX.25 [8] protocol, but with the idea of using a FEC (Forward\nError Correction) algorithm to increase the robustness, as defined in [9]:\n“...a link protocol partly inspired by AX.25. To improve the link reliability, it\nfeatures Reed Solomon codes for Forward Error Correction (FEC). This makes\n23\n",
+            "char_count": 1962
+        },
+        {
+            "page_number": 36,
+            "raw_text": "Chapter 4. Operation\nthe data transmission more robust compared to, i.e., AX.25, which does not\ndirectly implement FEC on the link layer.”\nIt was initially developed in the context of the CubeSat NUTS-1 (NTNU Test Satellite)\ndevelopment by the Norwegian University of Science and Technology (NTNU). This library\nis based on the implementation of Jon Petter Skagmo (LA3JPA), available in [10].\n4.3.1\nPacket fields\nThe Figure 4.1 presents a diagram with packet format and the data fields of the NGHam\nprotocol.\nPreamble\n4 bytes\nSync Word\n4 bytes\nSize Tag\n3 bytes\nRS(255, 223) Code Block\nRS(223, 191) Code Block\nRS(191, 159) Code Block\nRS(159, 127) Code Block\nRS(111, 95) Code Block\nRS(79, 63) Code Block\nRS(47, 31) Code Block\nHeader\n1 byte\nPayload\n1-220 bytes\nCRC\n2 bytes\nPadding\n0-31 bytes\nParity Data\n16 or 32 bytes\nFigure 4.1: Format of an NGHam packet.\nNext, there is a brief description of each one of those fields.\nPreamble\nConsidering a data rate of 9600 bps, 4 bytes are typically used for the preamble. This\nsequence is an alternation of ones and zeros: 4× 0xAA (0b10101010).\nSync. word\nThe sync. word is a sequence of bits used for packet synchronization. With this sequence,\nthe receiver can detect the start of a new packet. In NGHam, the sync. word is composed\nof 32 bits, following the pattern: 0x5D, 0xE6, 0x2A, 0x7E.\nSize tag\nThis field indicates one of the seven possible packet sizes. It is a 24 bits tag and is made\nvery robust by keeping a hamming distance of 13 bits between all vectors. The seven\npossible tags are listed in Table 4.1.\n24\n",
+            "char_count": 1559
+        },
+        {
+            "page_number": 37,
+            "raw_text": "4.3. Communication protocol\nSize Num.\nTag\nReed-Solomon Config.\nMax. Data Size\n1\n59, 73, 205\nRS(47, 31)\nup to 28 bytes of data\n2\n77, 218, 87\nRS(79, 63)\nup to 60 bytes of data\n3\n118, 147, 154\nRS(111, 95)\nup to 92 bytes of data\n4\n155, 180, 174\nRS(159, 127)\nup to 124 bytes of data\n5\n160, 253, 99\nRS(191, 159)\nup to 156 bytes of data\n6\n214, 110, 249\nRS(223, 191)\nup to 188 bytes of data\n7\n237, 39, 52\nRS(255, 223)\nup to 220 bytes of data\nTable 4.1: NGHam packets sizes.\nReed-Solomon block\nThe Reed-Solomon code block (or just RS block) is the field with packet payload and\nparity data.\nIt is divided into two parts: data and parity bytes.\nThe data bytes are\nsubdivided into four fields: header, payload, checksum, and padding. Each one of these\nfields is described below.\nHeader\nThe header byte is the first data byte of the RS block. It is divided as presented\nin Table 4.2.\nBits\nPurpose\n7 to 6\nReserved\n5\nExtension on\n4 to 0\nPadding size (in bytes)\nTable 4.2: NGHam header flags.\nThe extension bit indicates if the extension frame is enabled or not. The padding size\nbits are the number of padding bytes presented in the respective packet (0 to 31).\nPayload\nThe payload field is where the “useful” packet data is stored. As presented\nin the Size Tag field description above, each of the seven size groups allows a maximum\nnumber of bytes in the packet payload. The maximum possible length of the payload for\nan NGHam packet is 220 bytes. If more data need to be transmitted, it should be divided\ninto chunks of 220 bytes and transmitted in separate packets.\nChecksum\nThere is a checksum field after the payload data to ensure data correctness\nand a first stage before running the Reed-Solomon correction algorithm. The used check-\nsum algorithm is the CRC16-CCITT 5, with the following configuration:\n• Polynomial: 0x1021\n• Initial value: 0xFFFF\n• Final XOR value: 0xFFFF\n25\n",
+            "char_count": 1873
+        },
+        {
+            "page_number": 38,
+            "raw_text": "Chapter 4. Operation\nThe CRC16 value is computed from the header and the payload fields. If the CRC16\nvalue is correct, the Reed-Solomon chain is skipped, and the packet is directly considered\nvalid. This way, the checksum field also allows a performance improvement.\nPadding\nTo ensure the right packet length for the Reed-Solomon coding in use, if the\npayload content is less than the maximum allowed, the data field of the RS block is padded\nwith zeros. The number of padding bytes is declared in the header byte (bits 4-0).\nParity data\nThis field is reserved for the computed parity bytes of the Reed-Solomon\ncoding algorithm. The used implementation of the RS algorithm is based on the famous\nFEC library developed by Phil Karn (KA9Q) 6. This field can be 16 or 32 bytes long,\ndepending on the payload length, and consequently, the adopted RS scheme described in\nTable 4.3.\nSize Num.\nReed-Solomon Config.\nParity bytes\n1\nRS(47, 31)\n16\n2\nRS(79, 63)\n16\n3\nRS(111, 95)\n16\n4\nRS(159, 127)\n32\n5\nRS(191, 159)\n32\n6\nRS(223, 191)\n32\n7\nRS(255, 233)\n32\nTable 4.3: NGHam parity sizes.\nFor the Reed-Solomon framing, the following configuration is used:\n• Symbol size: 8\n• GF polynomial: 0x187 (coefficients form)\n• First root of RS code generator polynomial: 112 (index form)\n• Primitive element: 11\n• Number of roots: 16 or 32 (table above)\n4.3.2\nScrambling\nBefore transmitting a packet, the RS code block is scrambled by making a byte xor oper-\nation with a pre-generated table based on the polynomial x8 + x7 + x5 + x3 + 1 (defined\nin the CCSDS 131.0-B-3 standard [11]).\nWhen the receiver receives a packet, it also performs the same operation to de-scramble\nthe RS code block and gets the original content of the RS part of the packet.\nBy scrambling the packets, long sequences of ones or zeros are avoided by guaranteeing\na good bit transition along the whole packet. More information about packet scrambling\n(or randomization) can be found in [11] (section 8.3).\n26\n",
+            "char_count": 1960
+        },
+        {
+            "page_number": 39,
+            "raw_text": "4.4. Flow of execution\n4.4\nFlow of execution\nThe TTC module operates accordingly to the flowchart from Figure 4.2. Its routine consists\nof frequent checks for uplink packages or requests from OBDH or EPS to downlink data.\nAlso, by default TTC has protective measures to reset the radio between 600 seconds and\nthe microcontroller after 10 hours.\nTransmit Data\nInitialize sensors\nand\nmicrocontroller\nCheck for\nupcoming\npackages\nReceived new \npackage?\nOperation\nstarted\nNo\nSend package to\nOBDH\nYes\nRec. downlink req. \nfrom OBDH/EPS?\nNo\nYes\nSystem on for \nmore than \n10 hours?\nResets Radio\nInitialize radio\nRadio on for more \nthan 600s?\nResets\nmicrocontroller\nNo\nYes\nYes\nNo\nFigure 4.2: TTC 2.0 flowchart of execution.\n27\n",
+            "char_count": 718
+        },
+        {
+            "page_number": 40,
+            "raw_text": "Chapter 4. Operation\n4.5\nServer parameter\nThere are two main serial ports accessible to communicate with the TTC module a UART\nthat is accessible only for the radio 1 and can only transmit packages. The other port\nis an SPI and is possible to communicate individually with each microcontroller and you\ncan requisite all the commands and parameters (see Tables 3.1 and 3.3). The protocol\ncommunication is described below.\n4.5.1\nEPS server\nThe EPS Server is in RX mode and only the Transmit packet command (ID=3) is available.\nTo transmit a package the first byte shall be the command (0x03) followed by the packet.\nThe UART configuration is resumed on Table 4.5. This serial port can be accessed via the\npin 5 of the PC104-H2 pin 7 is connected to TX but is not utilized, see Table 2.1.\nConfiguration Parameter\nValue\nClock\n1 MHz\nBaud Rate\n115200 bps\nData Bits\n8\nParity\nNo parity\nStop Bits\n1\nTable 4.4: EPS Server configuration parameter.\nFigure 4.3: EPS Server communication diagram description.\n4.5.2\nOBDH server\nThe OBDH Server can be used for full communication and all the commands are imple-\nmented for this port. The TTC operates as half-duplex with the commands having a request\nand a followed by response (except for command Write parameter ID=2 that only uses a\nrequest). For commands that need a response it is required to leave a interval of at least\n100ms from the request to the response. Each communication part, for both sides, in all\ncommands starts with the preamble byte (0x7E) that can be used to detect and synchronize\nwrong transactions. When each side is communicating the listening side needs to send\n0x00 while the other side transmits. All the request have seven bytes length including the\npreamble, the response for command ID=1 also has 7 bytes as fixed size, the response\nfrom commands ID=3 and ID=4 have a variable size accordingly to the request.\nThe\ncommunication for each case is described in Figure 4.4. The TTC operates in SPI mode 0\nand was tested with 1 MHz clock.\n28\n",
+            "char_count": 2003
+        },
+        {
+            "page_number": 41,
+            "raw_text": "4.5. Server parameter\nFigure 4.4: OBDH Server communication diagram description.\nConfiguration Parameter\nValue\nMode\n0\nClock\n200 kHz to 1 MHz\nTable 4.5: OBDH Server configuration parameter.\n29\n",
+            "char_count": 192
+        },
+        {
+            "page_number": 42,
+            "raw_text": "",
+            "char_count": 0
+        },
+        {
+            "page_number": 43,
+            "raw_text": "CHAPTER 5\nAssembly instructions\nThis chapter will describe how to customize the radio configuration, power-on the board,\nimport and flash the source code and finally alternatives to encode/decode to be transmit-\nted/received packages from the TTC 2.0 module.\n5.1\nRadio configuration\nThis section is a tutorial designed to generate a source code file with basic configuration\nparameters for the radio module. To achieve this, the WDS software from Silicon Labs\n(version 3.2.11.0), which is only available on Windows, will be used.\n5.1.1\nSteps\nAfter the installation of the software, the procedures to configure the beacon radio are\ndescribed bellow.\nStep 1\n1. Open the WDS software.\n2. The following box will appear in the center of the window.\n3. Click in \"Simulate radio\" and go to the next step.\nStep 2\n1. In the list of radios that appeared on the new window, select the chip type “Si4463”.\n2. In the revision column, select “B1”.\n3. Click on “Select Radio\" to go to the next step.\nStep 3\n1. Select “Radio Configuration Application”.\n2. Click on “Select Application” to go to the next step.\n31\n",
+            "char_count": 1097
+        },
+        {
+            "page_number": 44,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.1: Step 1 of the radio configuration.\nFigure 5.2: Step 2 of the radio configuration.\nStep 4\n1. In the “Frequency and power” tab, change the base frequency to 145.9 MHz.\n2. Change the channel spacing to 0 kHz.\n3. Change the crystal tolerance to 10.0 ppm (Both RX and TX).\n4. Go to the next step.\n32\n",
+            "char_count": 340
+        },
+        {
+            "page_number": 45,
+            "raw_text": "5.1. Radio configuration\nFigure 5.3: Step 3 of the radio configuration.\nStep 5\n1. In the “RF parameters\" tab, change the modulation type to “2GFSK”.\n2. Change the the data rate to 1.2 kbps.\n3. Change the deviation to 2.5 kHz.\n4. Go to the next step.\nStep 6\n1. In the “Packet” tab, many subtabs will appear. In “Preamble\" change the “Preamble\nTX length” to 4 bytes.\n2. Again, in “Preamble”, change the “Preamble pattern” to “Std. 1010 pattern (>= 32\nand < 40 bits)”.\n3. Go to the next step.\nStep 7\n1. In the “Sync Word” tab, change the sync word length field to “4 bytes”.\n2. In the “Sync Word (on air int.)”, enter the following sequence: 5D E6 2A 7E. This\nsequence is the sync word used by the NGHam protocol.\n3. Go to the next step.\n33\n",
+            "char_count": 738
+        },
+        {
+            "page_number": 46,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.4: Step 4 of the radio configuration.\nStep 8\n1. In the “Field 1” tab, change the “Field length” to 50 bytes.\n2. Go to the next step.\nStep 9\n1. In the “Variable length config” tab, there is no values to change.\n2. Go to the next step.\n34\n",
+            "char_count": 279
+        },
+        {
+            "page_number": 47,
+            "raw_text": "5.1. Radio configuration\nFigure 5.5: Step 5 of the radio configuration.\nStep 10\n1. In the “CRC config” tab, choose “No CRC.” in “CRC polynomial”.\n2. Go to the next step.\nStep 11\n1. In the “Whitening config” tab, there is no values to change.\n2. Go to the next step.\n35\n",
+            "char_count": 269
+        },
+        {
+            "page_number": 48,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.6: Step 6 of the radio configuration.\nStep 12\n1. In the “Field config” tab, there is no values to change.\n2. Go to the next step.\nStep 13\n1. In the “Interrupts” tab, there is no values to change.\n2. Go to the next step.\n36\n",
+            "char_count": 265
+        },
+        {
+            "page_number": 49,
+            "raw_text": "5.1. Radio configuration\nFigure 5.7: Step 7 of the radio configuration.\nStep 14\n1. In the “GPIO and FRR” tab, enable pullup in GPIO1 and choose “TX_FIFO_EMPTY\n- This output is...” as functionality.\n2. Enable pullup in GPIO2 and choose “RX_STATE - This output is...” as functionality.\n3. Enable pullup in GPIO3 and choose “TX_STATE - This output is...” as functionality.\n4. Enable pullup in NIRQ and choose “Active low interrupt signal” as functionality.\n5. Enable pullup in SDO and choose “SDO - Output SPI Serial data out.” as func-\ntionality.\n6. Select “Global status” for the “Fast Response Register A”.\n37\n",
+            "char_count": 610
+        },
+        {
+            "page_number": 50,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.8: Step 8 of the radio configuration.\n7. Select “Global interrupt pending” for the “Fast Response Register B”.\n8. Select “Packet Handler status” for the “Fast Response Register C”.\n9. Select “Chip status” for the “Fast Response Register D”.\n10. Go to the next step.\nStep 15\n1. Click in “Generate Source” and select the “.h” type of source.\n2. The software will ask where to save the generated file.\n3. The generated *.h file must be copied to the directory of the rf4463 driver.\n38\n",
+            "char_count": 524
+        },
+        {
+            "page_number": 51,
+            "raw_text": "5.2. Powering the module\nFigure 5.9: Step 9 of the radio configuration.\n5.1.2\nFinal remarks\nThis tutorial has the objective of generate a basic configuration parameters of the radio,\nsome functionalities of the radio are not covered by the WDS software, and so, must be\nconfigured/controlled in the device driver.\n5.2\nPowering the module\nThe TTC 2.0 has three power supply inputs: one 3V3 supply to power the MCU and all\nthe external components, two 5 V inputs to power the transceivers.\nThe 3V3 input voltage rail is accessible at the PC-104 H2-27 and H2-28 pins. You\ncan also supply the 3V3 rail with MSP-FET JTAG connector by connecting the jumper\nCN9. This last option should only be used for debug as it requires the MSP-430 FET to\n39\n",
+            "char_count": 740
+        },
+        {
+            "page_number": 52,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.10: Step 10 of the radio configuration.\nbe connected.\nThe transceiver supply rails are only accessible on the PC-104: H1-49 and H1-50 for\nradio 0 and H1-51 and H1-52 for radio 1.\nThe TTC 2.0 module has only one common ground and it can be accessed by multiple\npins on the PC-104 (see Table 2.2)\nIt is recommended, for safety reasons, to use different supply channels for each supply\nrail. Also, for extra safety it is recommended to add current cut-off limits: use 30 mA for\nthe 3V3 and 500 mA for the radio 5 V power rails.\n5.3\nCompiling, building and flashing the source code\nThis tutorial is a reference to compile, build and flash the firmware of the TTC 2.0 module\nusing the Texas Instruments IDE: Code Composer Studio (CCS) version 12.\n40\n",
+            "char_count": 787
+        },
+        {
+            "page_number": 53,
+            "raw_text": "5.3. Compiling, building and flashing the source code\nFigure 5.11: Step 11 of the radio configuration.\n5.3.1\nImporting the source code in the CCS IDE\nThe TTC 2.0 releases are available to download at the TTC 2.0 Github releases page [12].\nThe CCS IDE is available at the Texas Instruments website [13].\nThe steps bellow describe how to import the source code in the CCS IDE:\n1. Extract the ttc2-x.x.zip file.\n2. Open the CCS IDE.\n3. Go to “Project” -> “Import CCS Projects...”.\n4. The window from the figure 5.15 will appear on the screen.\n5. On “Select search-directory:” select “project_path/ttc2-x.x/firmware”.\n41\n",
+            "char_count": 617
+        },
+        {
+            "page_number": 54,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.12: Step 12 of the radio configuration.\n6. Click on “Finish”.\n7. After importing the project, select the project on the “Project Explorer” and open the\n“Properties” tab (you can use the shortcut Alt+Enter or right-click on the project’s\nname).\n8. The window from the Figure 5.16 will appear on the screen.\n9. On “Variant”, select the MCU partnumber (MSP430F6659 or MSP430F5659).\n10. On “Compiler Version”, select “TI v21.6.1.LTS” or higher.\n11. Click on “Apply and Close”.\n42\n",
+            "char_count": 518
+        },
+        {
+            "page_number": 55,
+            "raw_text": "5.3. Compiling, building and flashing the source code\nFigure 5.13: Step 13 of the radio configuration.\n5.3.2\nCustomize the project\nSince the TTC 2.0 has two MCU modules it is needed to specific which one you want to\ntarget. Access the configuration header file on the “Project Explorer\" at “config/config.h”,\nchange the “RADIO_MODULE” macro between ’0’ or ’1’ (The module ’1’ is the one closest\nto the PC-104).\nEach MCU module controls a corresponding transceiver, to customize the transceiver\nconfiguration (as shown on section 5.1) copy all the code on the header file generated by\nthe WDS software and paste it at the “config/radio_x_config.h”.\n5.3.3\nCompiling and building\nTo compile and build the firmware, click on “Project” -> “Build Project”.\n43\n",
+            "char_count": 754
+        },
+        {
+            "page_number": 56,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.14: Step 14 of the radio configuration.\n5.3.4\nFlashing\nWith the board turned on and the MSP-FET connected, click on “Run” -> “Load”. If no\nerrors occur, the firmware was loaded successfully to the board.\n5.4\nReceiving and sending telecommands\nThe structure of the telecommands are described at chapter 4. The standard solution to\nimplement a ground-station is using the SpaceLab transmitter and decoder solutions [14]\n[15] combined with and RTL-SDR.\n44\n",
+            "char_count": 495
+        },
+        {
+            "page_number": 57,
+            "raw_text": "5.4. Receiving and sending telecommands\nFigure 5.15: New CCS project window.\n45\n",
+            "char_count": 80
+        },
+        {
+            "page_number": 58,
+            "raw_text": "Chapter 5. Assembly instructions\nFigure 5.16: CCS project’s properties window.\n46\n",
+            "char_count": 82
+        },
+        {
+            "page_number": 59,
+            "raw_text": "Bibliography\n[1] SpaceLab.\nFloripaSat-2 Documentation, 2021.\nAvailable at <https://github.com/\nspacelab-ufsc/floripasat2-doc>.\n[2] Gabriel Mariano Marcelino, André Martins Pio de Mattos, João Cláudio Elsen Bar-\ncellos, Brenda Fernandes Ribeiro, Laio Oriel Seman, Edemar Morsch Filho, and Ed-\nuardo Augusto Bezerra. Floripasat-2: An open-source platform for cubesats. IEEE\nEmbedded Systems Letters, 16(1):77–80, 2024.\n[3] SpaceLab. Telemetry, Tracking and Command, 2019. Available at <https://github.\ncom/floripasat/ttc>.\n[4] SpaceLab.\nTelemetry,\nTracking\nand\nCommand\n2.0,\n2021.\nAvailable\nat\n<https://github.com/spacelab-ufsc/ttc2>.\n[5] NASA. CubeSat101: Basic Concepts and Processes for First-Time CubeSat Devel-\nopers, 2017. Available at <https://www.nasa.gov/sites/default/files/atoms/files/nasa_\ncsli_cubesat_101_508.pdf>.\n[6] MIRA Limited, Watling Street, Nuneaton, Warwickshire - United Kingdom. MISRA\nC:2012 - Guidelines for the use of the C language in critical systems, 2013.\n[7] Gabriel Mariano Marcelino. PyNGHam library documentation, 2022.\n[8] Peter Loveall. AX.25 Layer 2, 1984.\n[9] André Løfaldli and Roger Birkeland.\nImplementation of a software defined radio\nprototype ground station for cubesats. 06 2016.\n[10] Jon Petter Skagmo. NGHam Protocol, 2014.\n[11] CCSDS.\nTM Space Data Link Protocol.\nThe Consultative Committee for Space\nData Systems, CCSDS Secretariat, National Aeronautics and Space Administration,\nWashington, DC, USA, 2021.\n[12] SpaceLab. TTC 2.0 - Releases GitHub page, 2024. Available at <https://github.com/\nspacelab-ufsc/ttc2/releases>.\n[13] Texas Instruments.\nCode Composer Studio™integrated development environment\n(IDE), 2024. Available at <https://www.ti.com/tool/CCSTUDIO>.\n[14] SpaceLab.\nSpaceLab Transmitter,\n2024.\nAvailable at <https://github.com/\nspacelab-ufsc/spacelab-transmitter>.\n47\n",
+            "char_count": 1830
+        },
+        {
+            "page_number": 60,
+            "raw_text": "Bibliography\n[15] SpaceLab. SpaceLab Decoder, 2024. Available at <https://github.com/spacelab-ufsc/\nspacelab-decoder>.\n48\n",
+            "char_count": 122
+        }
+    ],
+    "metadata": {
+        "author": "SpaceLab",
+        "producer": "pdfTeX-1.40.27",
+        "creation_date": "D:20260610231750Z"
+    }
+}

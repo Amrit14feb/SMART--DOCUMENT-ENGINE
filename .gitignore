@@ -1,0 +1,39 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# VS Code
+.vscode/
+.idea/
+
+# API keys
+.env
+
+# Vector database
+data/vectors/
+
+# Generated reports
+*.pdf
+*.docx
+
+# Generated outputs
+outputs/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local LLM models
+Qwen/
+*.gguf
+.cache/
+
+# Test artifacts
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
